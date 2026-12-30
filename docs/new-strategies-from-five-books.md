@@ -32,7 +32,7 @@ The 21 versions are tries on years already read. They add to the count of tries,
 Four facts bear on all three.
 
 1. **The pass mark rises with each test.** The next test is the eighth, at a score of 2.77. The ninth is at 2.80, and the same formula gives 2.84 for the tenth. [The tests in the count](https://github.com/l3a0/quantitative-trading/blob/main/docs/candidate-ranking.md#the-tests-in-the-count) holds the rule and the list. The score is the average return divided by its uncertainty, called a t-statistic.
-2. **The held-back years are written down first.** They go on the platform's list of held-back prices before any search loads a price for the idea, and each later load of them is recorded, as [the runbook](https://github.com/l3a0/ithildin-runtime/blob/main/docs/what-a-person-runs.md#hold-out-a-window-and-load-one) describes. That list already holds GLD and USO, the gold and oil funds, from 2012-04-10 to 2026-09-03 for another strategy's test. So a test that reads either market says how its years overlap those.
+2. **The held-back years are written down first.** They go on the platform's list of held-back prices before any search loads a price for the idea, and each later load of them is recorded, as [the runbook](https://github.com/l3a0/ithildin-runtime/blob/main/docs/what-a-person-runs.md#hold-out-a-window-and-load-one) describes. That list already holds GLD and USO, the gold and oil funds, from 2012-04-10 to 2026-09-03. [The test they were held for](https://github.com/l3a0/ithildin-runtime/blob/main/docs/research-log.md#entry-2-the-one-test-of-chan_bollinger-on-2012-to-2026) has run, so those years are used up.
 3. **Buying data is the owner's decision.** The futures price is the one the [rule search](https://github.com/l3a0/quantitative-trading/blob/main/docs/rule-search.md) quotes, and it was not checked again.
 4. **Each test needs its own registration.** That is a file, committed before the test runs, that fixes the rule, the measure and the length. This page proposes. It registers nothing.
 
@@ -58,7 +58,7 @@ Every sale is at the market price, because the account may not be able to redeem
 
 **Years to read.** Run three versions on 1994 to 2020. One splits the markets into halves, one compares the top and bottom fifths, and one trades the fifths only where speculators already hold an extreme position, taken here as the top or bottom tenth of that market's last three years. The third is the nearest to the book's own idea.
 
-Enter at the close on the first trading day after the report is out, which is usually Monday. Use the day each report was really released, since government shutdowns have delayed some. Leave out gasoline and gold. Earlier work has already read gasoline's prices to April 2024, and gold's to June 2026 through the fund GLD. List any other market it has loaded, directly or through a fund.
+Enter at the close on the first trading day after the report is out, which is usually Monday. Use the day each report was really released, since government shutdowns have delayed some. Leave out every commodity whose own prices, or whose fund's, an earlier study has read past 2020. Four were found: gasoline and natural gas, [read to April 2024](https://github.com/l3a0/quantitative-trading/blob/main/data/README.md), and gold and crude oil, read into the autumn of 2026 through their funds. Check for others before any price is loaded. Two of the four are among the largest markets, so leaving them out makes the test weaker.
 
 **Stop early if** the gap after real spreads is not positive from July 2012 to 2020. The first paper's draft ended in June 2012.
 
@@ -76,7 +76,7 @@ SPY's daily prices are in hand, so run the same six on SPY from 1995 to 2009 fir
 
 **Stop early if** the average weekend move in the breakout's direction is smaller than one round trip's cost.
 
-**Held-back test.** One version runs once on futures only, because SPY's later years have already been read. Leave out the S&P 500 future for the same reason, and every other future whose own prices or fund an earlier study has read. That includes gasoline, gold, and the Nasdaq-100 and Russell 2000 stock indexes.
+**Held-back test.** One version runs once on futures only, because SPY's later years have already been read. Leave out the S&P 500 future for the same reason, and every other future whose own prices, or whose fund's, an earlier study has read past 2009. Those found are the Nasdaq-100, Russell 2000 and emerging markets stock indexes, Treasury bonds and notes, the Canadian and Australian dollars, and test 2's four commodities. Check for others in the same way.
 
 A 2020 paper on the [weekend effect in futures markets](https://econpapers.repec.org/RePEc:wly:jfutmk:v:40:y:2020:i:3:p:479-500) may cover some of these years, and only its abstract was read. Read its sample period first. Hold back the years after it ends, starting no earlier than 2010. With 2010 on there are 17 years, and even odds need a Sharpe ratio of 0.69. With 2020 on there are seven, and they need 1.07.
 
@@ -225,7 +225,7 @@ Each Friday the US futures regulator reports who held what the Tuesday before. I
 
 **Platform changes.** For funds, little beyond a weekly schedule. For futures, the same as candidate 3.
 
-**New?** Yes, though breakouts are not. No weekend rule was found in this repository or in quantitative-trading. The nearest work is the study of longer breakouts that test 3 describes, which found nothing. The overnight drift is also related, in the [rule search](https://github.com/l3a0/quantitative-trading/blob/main/docs/rule-search.md).
+**New?** Yes, though breakouts are not. No weekend rule was found in this repository or in quantitative-trading. The nearest work is the study of longer breakouts that test 3 describes, which showed no edge over entering at random. The overnight drift is also related, in the [rule search](https://github.com/l3a0/quantitative-trading/blob/main/docs/rule-search.md).
 
 **The strongest reason to expect failure.** The evidence is over 30 years old, and part of it may come from small stocks whose last Friday trade was already out of date.
 
@@ -321,7 +321,7 @@ These appear in the books, but earlier work already tested or priced the same id
 | Buying the target of an announced merger (WGF b066, loc. 1920) | The rule search has 0.57 after costs |
 | Selling dear warrants against the stock, by Thorp (FF b083, p. 143) | The rule search covers selling calls hedged daily, at 1.0 before costs. On SPY, [an exploratory run here](explorations.md) of a covered call hedged that way had a t-statistic of 0.41 against holding the stock, before the hedge's trading cost |
 | Buying futures just before the close after a late rise and selling at the next open, by Laufer (ZUCK b074, loc. 2299) | The overnight family of the rule search, at 1.1 after costs, set aside because its years are already studied |
-| Selling index options because they look dear, by Long-Term Capital Management (WGF b078, loc. 2333; WGF b079, loc. 2362) | The same family of selling calls hedged daily. [This repository's runs](vol_premium.md) sold calls and puts. Exploratory runs with calls had a t-statistic of 2.25 on SPY after costs, and no better than 1.88 on three other tickers. SPY's gain was gone once the hedge cost 0.05 percent. The registered test with puts found nothing, at 0.09 on SPY and 0.91 on IWM |
+| Selling index options because they look dear, by Long-Term Capital Management (WGF b078, loc. 2333; WGF b079, loc. 2362) | The same family of selling calls hedged daily. [This repository's runs](vol_premium.md) sold calls and puts. Exploratory runs with calls had a t-statistic of 2.25 on SPY when the hedge cost 0.005 percent, and no better than 1.88 on three other tickers. SPY's gain was gone at 0.05 percent. The registered test with puts found nothing, at 0.09 on SPY and 0.91 on IWM |
 | Splitting money between a risky asset and cash and rebalancing, by Shannon | Entries 3 and 4 cover bet sizing and risk weighting. The book has a worked example and no market test |
 
 ## What was dropped, and why
