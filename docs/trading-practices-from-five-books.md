@@ -1,10 +1,10 @@
 # Trading practices from five books
 
-The books agree on more than they dispute. Bet small against what is known, never let borrowed money force a sale, expect live results to fall short of the test, and decide beforehand what happens after a loss. The platform already holds most of this as written rules. This page sorts each practice against those rules and proposes nine changes.
+The books agree on more than they dispute. Bet small against what is known, never let borrowed money force a sale, expect live results to fall short of the test, and decide beforehand what happens after a loss. [ithildin-runtime](https://github.com/l3a0/ithildin-runtime), called the platform below, runs strategies and sends their orders to the broker Alpaca. It already holds most of this as written rules. This page sorts each practice against those rules and proposes nine changes.
 
-Nothing here is adopted. The owner rules on each proposal, and any that is approved is then written into the platform's own documents in general terms. The companion page, [New strategies to test, from five trading books](new-strategies-from-five-books.md), lists what to trade and explains how a citation such as `UMW b034, loc. 1148` works.
+Nothing here is adopted. The owner, the person who runs these repositories and decides what is tested, bought and traded, rules on each proposal, and any that is approved is then written into the platform's own documents in general terms. The companion page, [New strategies to test, from five trading books](new-strategies-from-five-books.md), lists what to trade and explains how a citation such as `UMW b034, loc. 1148` works.
 
-The comparison read [ithildin-runtime](https://github.com/l3a0/ithildin-runtime) at commit `dca6315d` on 2026-12-30. That covers its design document, its team charter, its CLAUDE.md and two architecture pages.
+The comparison read the platform at commit `dca6315d` on 2026-12-30. That covers its design document, its team charter, its CLAUDE.md and two architecture pages.
 
 ## The three to adopt first
 
@@ -12,12 +12,13 @@ The comparison read [ithildin-runtime](https://github.com/l3a0/ithildin-runtime)
 2. **Know the free cash left after a bad day.** Long-Term Capital Management still had 1.5 billion dollars of capital when only 470 million of it was free to meet losses (WGF b113, loc. 3541). Proposal 2 puts that figure on the daily report.
 3. **Have a tested way to close positions when the platform is down.** A computer shutdown caught one trader in the middle of a trade, and the risk manager's desk was the way out (UMW b081, loc. 3239). Proposal 3 covers the case where the platform's own closing order cannot run.
 
-## Four of the platform's words
+## Five of the platform's words
 
 1. A **sample** is a set of trades whose size, measures and limits are fixed before the first one, and which are judged together at the end.
 2. The **gate** is the check every order passes before it can reach the broker.
 3. An **adding order** opens or enlarges a position. A closing order only shrinks one.
 4. **Shadow** runs a strategy on live prices and sends nothing. Paper sends its orders to a practice account.
+5. The **board** is a panel of AI advisers that the owner consults on money and risk before live trading. It advises, and the owner decides.
 
 ## Already a rule on the platform
 
@@ -56,7 +57,7 @@ The comparison read [ithildin-runtime](https://github.com/l3a0/ithildin-runtime)
 | Cap size by what the market can absorb | (WGF b066, loc. 1920) | The design has the daily report show the platform's share of each instrument's volume. The report does not carry it yet | A share past which the report warns. See proposal 5 |
 | Prefer trades with a date that forces prices together | (FF b169, p. 297; WGF b039, loc. 1070) | A strategy says whether anything forces the gap to close | The date itself. One added sentence would do, and it matters to the first strategy on the companion page |
 | Keep every trade, sorted by kind | (UMW b033, loc. 1111; UMW b159, loc. 6540) | The journal keeps every order and result | A split by long and short. See proposal 7 |
-| Expect to be copied | (ZUCK b079, loc. 2484; WGF b064, loc. 1853) | Strategies added since 2026-12-28 stay out of public pages | A check for others in the same trade. See proposal 5 |
+| Expect to be copied | (ZUCK b079, loc. 2484; WGF b064, loc. 1853) | The platform's rule since 2026-12-28 keeps a new strategy out of public pages. The ideas on the companion page come from published books, and the owner chose to publish them | A check for others in the same trade. See proposal 5 |
 | Treat the time and price of an order as part of the edge | (UMW b163, loc. 6723; UMW b091, loc. 3649) | A strategy's decision time is fixed, and each fill is measured from the price the decision read | A limit, set before a trade on news, on how much worse the fill may be than that price. No strategy trades news today, so this can wait for one that does |
 | Know the chance that a strategy misses its target | (AFML b147, loc. 5730; AFML b148, loc. 5772) | Results report the size and number of wins and losses. The charter leaves the formula out in [What this charter leaves out](https://github.com/l3a0/ithildin-runtime/blob/main/docs/team-charter.md#what-this-charter-leaves-out) | Nothing worth adding. The book's own code has an error, described on the companion page |
 
