@@ -2,7 +2,7 @@
 
 Six trading books were read in December 2026 for rules worth testing. Eight ideas could be tested, and neither this repository nor [quantitative-trading](https://github.com/l3a0/quantitative-trading) has tested them yet. None is proven, and only one has a record of real money made after costs and fees. No backtest was run, no price was loaded and no test was registered for this page.
 
-All eight ideas come from the first five books. The sixth, *The Misbehavior of Markets*, was read last and [added nothing to test](#what-the-misbehavior-of-markets-added). The file name still says five, so that links to it keep working.
+All eight ideas come from the first five books. The sixth, *The Misbehavior of Markets*, was read last and [added nothing it would be useful to test now](#what-the-misbehavior-of-markets-added). The file name still says five, so that links to it keep working.
 
 The companion page, [Trading practices from six books](trading-practices-from-five-books.md), holds what the same books say about size, risk and discipline. Two names recur below. The platform is [ithildin-runtime](https://github.com/l3a0/ithildin-runtime), which runs strategies and sends their orders to the broker Alpaca. The owner is the person who runs these repositories and decides what is tested, bought and traded.
 
@@ -320,13 +320,13 @@ It offers one model of them, called multifractal, that is meant to draw charts w
 
 That was written in the early 2000s. So later studies were searched for any that turned one of these claims into a rule and counted what trading it costs.
 
-The studies below are the closest ones found, not all of them. Others, such as [one on pairs of cryptocurrencies](https://ideas.repec.org/a/gam/jmathe/v12y2024i18p2911-d1480990.html), were seen only in summary.
+The studies below are the closest ones found, not all of them. Two more use a gauge of memory to trade pairs of cryptocurrencies, and only their abstracts were read. [One from 2024](https://ideas.repec.org/a/gam/jmathe/v12y2024i18p2911-d1480990.html) reports profits and does not say whether costs are counted. [One from 2026](https://avesis.marmara.edu.tr/publication/details/09a0fe35-34ad-4a3f-83b5-cd6779ad7376/oai) reports gains for most of 2022 and 2023 after transaction costs of 0.01 percent.
 
 ### Holding less while prices are wild
 
 Wild days cluster (MIS b106, loc. 2777), so a trader can cut back while they last (MIS b130, loc. 3405). Later work disagrees on whether that pays.
 
-1. [Cederburg and others](https://www.lehigh.edu/~xuy219/research/COWY.pdf) tried it on 103 stock strategies, before costs, and 53 did better. On the whole US market it had a Sharpe ratio of 0.51 against 0.42 over the full history, a gap that could be luck. An investor who used only past data to decide how much of each version to hold got 0.42, against 0.46 for the plain market.
+1. [Cederburg and others](https://www.lehigh.edu/~xuy219/research/COWY.pdf) tried it on 103 stock strategies, before costs, and 53 did better. On the whole US market it had a Sharpe ratio of 0.51 against 0.42 over the full history, a gap that could be luck. An investor who used only past data to decide how much of each version to hold got 0.42, against 0.46 for the plain market over the later years that test covers.
 2. [Barroso and Detzel](https://econpapers.repec.org/RePEc:eee:jfinec:v:140:y:2021:i:3:p:744-767) found that costs generally removed the gain, by their abstract. The whole market was the exception. Its gain outlasted costs, but the resized version beat the plain one only when investors were optimistic.
 3. [A 2024 paper](https://lbsresearch.london.edu/id/eprint/3716/) reports a gain after costs when many strategies are resized together.
 
@@ -337,11 +337,11 @@ Wild days cluster (MIS b106, loc. 2777), so a trader can cut back while they las
 If prices have a long memory (MIS b017, loc. 370; MIS b106, loc. 2777), old moves should say something about the next one.
 
 1. [Lo](https://www.nber.org/papers/w2984) found no long memory in US stock indexes once short-term effects were allowed for, by the abstract.
-2. [Dias and Peters](https://link.springer.com/article/10.1007/s10614-019-09934-7) followed 21 country stock indexes from 2008 to 2017 and traded only where the direction of past moves had predicted the next one. At a cost of 0.20 percent a trade, their two monthly versions earned 7.63 and 9.87 percent a year against 3.87 for holding, and the two daily ones lost 26 and 32. Those figures are scaled so that each version swings as much as holding does. For the monthly versions that means a position about three times as large, and the study names no cost of borrowing. Unscaled and before costs, they made 0.34 percent a month against 0.30. Every version on currencies lost money after costs.
+2. [Dias and Peters](https://link.springer.com/article/10.1007/s10614-019-09934-7) followed 21 country stock indexes from 2008 to 2017 and traded only where the direction of past moves had predicted the next one. At a cost of 0.20 percent a trade, their two monthly versions earned 7.63 and 9.87 percent a year against 3.87 for holding. The two weekly ones earned 5.53 and 6.94, and the two daily ones lost 26 and 32. Those figures are scaled so that each version swings as much as holding does. For the monthly versions that means a position about three times as large, and the study names no cost for the money that would take. Unscaled and before costs, they made 0.34 percent a month against 0.30. Every version on currencies lost money after costs.
 3. [A test on Nasdaq stocks](https://www.wne.uw.edu.pl/download_file/784/494) used the book's own gauge of memory to choose pairs of stocks to trade against each other. It did not beat the index.
-4. [A 2025 preprint](https://arxiv.org/pdf/2509.10483) forecasts the US stock market from 28 ordinary indicators, such as interest rates and moving averages. It reports that the forecasts work best in the few months after a sharp change in how strongly prices show memory, and that they stay useful after a cost of 0.5 percent a trade. The level of memory alone did not help. A sharp change means the top or bottom 2.5 percent of months. The paper was not seen to say whether that cutoff used only prices known at the time. If it did not, no trader could have followed it.
+4. [A 2025 preprint](https://arxiv.org/pdf/2509.10483) forecasts the US stock market from 28 ordinary indicators, such as interest rates and moving averages. It reports that the forecasts work best in the months after a sharp change in how strongly prices show memory, and that they stay useful after a cost of 0.5 percent a trade. The level of memory alone did not help. A sharp change means the top or bottom 2.5 percent of months. The paper was not seen to say whether that cutoff used only prices known at the time. If it did not, no trader could have followed it.
 
-**Why it is not on the list.** The gain on country indexes is close to trend following, which the [rule search](https://github.com/l3a0/quantitative-trading/blob/main/docs/rule-search.md) covers. That study also traded at each index's closing level and not at the price of a future or a fund, and in small markets some closing prices may be old.
+**Why it is not on the list.** The gain on country indexes is close to trend following, which the [rule search](https://github.com/l3a0/quantitative-trading/blob/main/docs/rule-search.md) covers. That study also traded at each index's closing level and not at the price of a future or a fund, and in small markets some closing prices may be old. The 2025 preprint's forecasts come from ordinary indicators. Memory only picks out which months to trust them in, by a cutoff that may have used later prices. The gains on cryptocurrencies rest on two abstracts and a very low cost.
 
 ### Trading on the multifractal model
 
