@@ -1,8 +1,10 @@
-# New strategies to test, from five trading books
+# New strategies to test, from six trading books
 
-Five trading books were read in December 2026 for rules worth testing. Eight ideas could be tested, and neither this repository nor [quantitative-trading](https://github.com/l3a0/quantitative-trading) has tested them yet. None is proven, and only one has a record of real money made after costs and fees. No backtest was run, no price was loaded and no test was registered for this page.
+Six trading books were read in December 2026 for rules worth testing. Eight ideas could be tested, and neither this repository nor [quantitative-trading](https://github.com/l3a0/quantitative-trading) has tested them yet. None is proven, and only one has a record of real money made after costs and fees. No backtest was run, no price was loaded and no test was registered for this page.
 
-The companion page, [Trading practices from five books](trading-practices-from-five-books.md), holds what the same books say about size, risk and discipline. Two names recur below. The platform is [ithildin-runtime](https://github.com/l3a0/ithildin-runtime), which runs strategies and sends their orders to the broker Alpaca. The owner is the person who runs these repositories and decides what is tested, bought and traded.
+All eight ideas come from the first five books. The sixth, *The Misbehavior of Markets*, was read last and [added nothing it would be useful to test now](#what-the-misbehavior-of-markets-added). The file name still says five, so that links to it keep working.
+
+The companion page, [Trading practices from six books](trading-practices-from-five-books.md), holds what the same books say about size, risk and discipline. Two names recur below. The platform is [ithildin-runtime](https://github.com/l3a0/ithildin-runtime), which runs strategies and sends their orders to the broker Alpaca. The owner is the person who runs these repositories and decides what is tested, bought and traded.
 
 ## What to test first
 
@@ -99,8 +101,7 @@ A mark such as `UMW b132, loc. 5424` names the book, the screen of the book's fu
 | ZUCK | *The Man Who Solved the Market*, Gregory Zuckerman | All, with the highlights |
 | WGF | *When Genius Failed*, Roger Lowenstein | All, with the highlights |
 | AFML | *Advances in Financial Machine Learning*, Marcos López de Prado | A lighter pass, because [ithildin-runtime PR #66](https://github.com/l3a0/ithildin-runtime/pull/66) already took its rules |
-
-*The Misbehavior of Markets* was left out. Its text was not available.
+| MIS | *The Misbehavior of Markets*, Benoit Mandelbrot and Richard Hudson | All, with the highlights |
 
 "Claimed" below means the trader's or author's word. "Documented" means a published study or a filed fund report. The traders' records in *Unknown Market Wizards* are mostly not stated as audited, and its follow-up table says outright that it is not (UMW b007, loc. 84).
 
@@ -306,6 +307,65 @@ Each Friday the US futures regulator reports who held what the Tuesday before. I
 
 **The strongest reason to expect failure.** The dear puts may mark stocks that are dear to borrow, in which case the fee takes the gain.
 
+## What *The Misbehavior of Markets* added
+
+Nothing it would be useful to test now. The book argues four things about prices.
+
+1. Large moves come far more often than the bell curve allows.
+2. Wild days come in clusters.
+3. Prices have a long memory, so an old move still has a slight pull on today's.
+4. Prices jump, so a trader cannot count on every price in between. That one bears on [how trades are filled](trading-practices-from-five-books.md#already-a-rule-on-the-platform) more than on what to trade.
+
+It offers one model of them, called multifractal, that is meant to draw charts with the same wild days, clusters and jumps as real ones. On the currency prices it was fitted to, the pattern held for spans of two hours up to 180 days, and prices grew calmer over longer spans (MIS b117, loc. 3019). It gives no trading rule of its own with an entry, an exit and a size. It says the model cannot yet pick stocks or value options (MIS b021, loc. 489), that nobody trading on such ideas had reported great success (MIS b134, loc. 3518), and that hoping for serious gains is premature (MIS b136, loc. 3591). Its own position is that prices may not be predictable but risk can be judged (MIS b130, loc. 3405).
+
+That was written in the early 2000s. So later studies were searched for any that turned one of these claims into a rule and counted what trading it costs.
+
+The studies below are the closest ones found, not all of them. Two more use a gauge of memory to trade pairs of cryptocurrencies, and only their abstracts were read. [One from 2024](https://ideas.repec.org/a/gam/jmathe/v12y2024i18p2911-d1480990.html) reports profits and does not say whether costs are counted. [One from 2026](https://avesis.marmara.edu.tr/publication/details/09a0fe35-34ad-4a3f-83b5-cd6779ad7376/oai) reports gains for most of 2022 and 2023 after transaction costs of 0.01 percent.
+
+### Holding less while prices are wild
+
+Wild days cluster (MIS b106, loc. 2777), so a trader can cut back while they last (MIS b130, loc. 3405). Later work disagrees on whether that pays.
+
+1. [Cederburg and others](https://www.lehigh.edu/~xuy219/research/COWY.pdf) tried it on 103 stock strategies, before costs, and 53 did better. On the whole US market it had a Sharpe ratio of 0.51 against 0.42 over the full history, a gap that could be luck. An investor who used only past data to decide how much of each version to hold got 0.42, against 0.46 for the plain market over the later years that test covers.
+2. [Barroso and Detzel](https://econpapers.repec.org/RePEc:eee:jfinec:v:140:y:2021:i:3:p:744-767) found that costs generally removed the gain, by their abstract. The whole market was the exception. Its gain outlasted costs, but the resized version beat the plain one only when investors were optimistic.
+3. [A 2024 paper](https://lbsresearch.london.edu/id/eprint/3716/) reports a gain after costs when many strategies are resized together.
+
+**Why it is not on the list.** It could be traded with SPY, and no test of it on a stock index was found here or in quantitative-trading. But SPY's prices have already been read, so no unseen years are left to judge it on. As a way of limiting risk, it is under [Partly covered](trading-practices-from-five-books.md#partly-covered) on the companion page.
+
+### Trading markets where past moves carry over
+
+If prices have a long memory (MIS b017, loc. 370; MIS b106, loc. 2777), old moves should say something about the next one.
+
+1. [Lo](https://www.nber.org/papers/w2984) found no long memory in US stock indexes once short-term effects were allowed for, by the abstract.
+2. [Dias and Peters](https://link.springer.com/article/10.1007/s10614-019-09934-7) followed 21 country stock indexes from 2008 to 2017 and traded only where the direction of past moves had predicted the next one. At a cost of 0.20 percent a trade, their two monthly versions earned 7.63 and 9.87 percent a year against 3.87 for holding. The two weekly ones earned 5.53 and 6.94, and the two daily ones lost 26 and 32. Those figures are scaled so that each version swings as much as holding does. For the monthly versions that means a position about three times as large, and the study names no cost for the money that would take. Unscaled and before costs, they made 0.34 percent a month against 0.30. Every version on currencies lost money after costs.
+3. [A test on Nasdaq stocks](https://www.wne.uw.edu.pl/download_file/784/494) used the book's own gauge of memory to choose pairs of stocks to trade against each other. It did not beat the index.
+4. [A 2025 preprint](https://arxiv.org/pdf/2509.10483) forecasts the US stock market from 28 ordinary indicators, such as interest rates and moving averages. It reports that the forecasts work best in the months after a sharp change in how strongly prices show memory, and that they stay useful after a cost of 0.5 percent a trade. The level of memory alone did not help. A sharp change means the top or bottom 2.5 percent of months. The paper was not seen to say whether that cutoff used only prices known at the time. If it did not, no trader could have followed it.
+
+**Why it is not on the list.** The gain on country indexes is close to trend following, which the [rule search](https://github.com/l3a0/quantitative-trading/blob/main/docs/rule-search.md) covers. That study also traded at each index's closing level and not at the price of a future or a fund, and in small markets some closing prices may be old. The 2025 preprint's forecasts come from ordinary indicators. Memory only picks out which months to trust them in, by a cutoff that may have used later prices. The gains on cryptocurrencies rest on two abstracts and a very low cost.
+
+### Trading on the multifractal model
+
+The model forecasts how much prices will move. That is not a forecast of which way.
+
+1. [Calvet and Fisher](https://econpapers.repec.org/paper/nbrnberwo/9839.htm) did better with it than with a standard model on currencies over 10 to 50 days, by their abstract.
+2. [A later comparison](https://ideas.repec.org/p/zbw/ifwkwp/1737.html) on five stock indexes found that another model with a long memory, and no multifractals, gave the best forecast more often.
+3. [One paper](https://arxiv.org/pdf/1806.07604) uses the idea to forecast Chinese stock returns a day ahead. [Another](https://ideas.repec.org/a/eee/phsmap/v438y2015icp223-235.html) picks US stocks with it and claims 6.12 percent a month, by its abstract. Neither was seen to count costs.
+
+**Why it is not on the list.** No study was found that traded on the model and still gained after costs.
+
+### Being paid for bearing crashes
+
+Large moves are common (MIS b106, loc. 2777), and the extra return on stocks over Treasury bills may be pay for bearing them (MIS b122, loc. 3156).
+
+1. The first half holds up. [A study of US stocks](https://arxiv.org/pdf/cond-mat/9803374) found large moves far more common than the bell curve allows, though less extreme than in the book's model of cotton prices.
+2. On the second half, the nearest test compares stocks with each other. [Kelly and Jiang](https://www.nber.org/papers/w19375) found that the stocks most exposed to crash risk earned 5.4 percent a year more than the least exposed, after allowing for three common causes of return. That is by the abstract, which mentions no costs.
+
+**Why it is not on the list.** It needs hundreds of stocks held long and short, and no repeat of it after costs was found.
+
+### What it disputes in the other books
+
+The book contradicts the others on two questions, whether past prices forecast and what chart patterns are worth. It also takes a side in two disagreements they already had, on stops and on spreading bets. The companion page sets all four out under [Where the books disagree](trading-practices-from-five-books.md#where-the-books-disagree).
+
 ## Ideas that are not new
 
 These appear in the books, but earlier work already tested or priced the same idea. A changed setting on a failed rule does not make it new.
@@ -314,10 +374,13 @@ These appear in the books, but earlier work already tested or priced the same id
 
 | Idea and where it appears | What earlier work found |
 | --- | --- |
-| Buying recent losers and selling recent winners, by Thorp and Bamberger (FF b180, p. 315; FF b181, p. 317), Parker (UMW b164, loc. 6766) and Medallion's rebound trade (ZUCK b099, loc. 3174) | Entries 8, 10, 19, 44 and 50 of the [ranking](https://github.com/l3a0/quantitative-trading/blob/main/docs/candidate-ranking.md), and stock residuals in the [rule search](https://github.com/l3a0/quantitative-trading/blob/main/docs/rule-search.md). None passes |
+| Buying recent losers and selling recent winners, by Thorp and Bamberger (FF b180, p. 315; FF b181, p. 317), Parker (UMW b164, loc. 6766), Medallion's rebound trade (ZUCK b099, loc. 3174) and Capital Fund Management (MIS b135, loc. 3555) | Entries 8, 10, 19, 44 and 50 of the [ranking](https://github.com/l3a0/quantitative-trading/blob/main/docs/candidate-ranking.md), and stock residuals in the [rule search](https://github.com/l3a0/quantitative-trading/blob/main/docs/rule-search.md). None passes |
 | Buying on the day after good earnings, by Krejčí (UMW b184, loc. 7620) | Entries 12, 18, 46 and 47 trade the same day from open to close, and none passes. His verified record of 35.0 percent a year for 11.5 years (UMW b182, loc. 7520) rests partly on judgement of each stock. He later made a little over 10 percent a year (UMW b188, loc. 7823) |
 | Fading a futures market's opening gap, by Laufer (ZUCK b044, loc. 1312) | Entry 40, on a European stock index |
 | Trend following in futures, such as Ax's moving averages (ZUCK b042, loc. 1237) | The trend family of the rule search, and entries 33, 36 and 37 |
+| Trend following on one market at a time. A 69-day average on the dollar against the yen claimed 7.97 percent a year (MIS b050, loc. 1350), and a rule that follows every 5 percent move claimed 36.8 percent a year with commission left out (MIS b124, loc. 3212) | The trend family of the rule search. The author of the second withdrew most of its profit in 1964, once he used prices a trader could have had (MIS b125, loc. 3246) |
+| Buying the last six months' winners, cheap stocks and small companies (MIS b059, loc. 1555; MIS b060, loc. 1590) | The stock factors family of the rule search, at 0.88 after costs for value, momentum and profitability together. Nothing on company size alone was found there |
+| Buying small companies for January (MIS b038, loc. 989; MIS b060, loc. 1590) | Already run in [quantitative-trading](https://github.com/l3a0/quantitative-trading), with a result the [ranking](https://github.com/l3a0/quantitative-trading/blob/main/docs/candidate-ranking.md) calls undecided. The book itself says that finding the effect seems to have killed it |
 | Buying the target of an announced merger (WGF b066, loc. 1920) | The rule search has 0.57 after costs |
 | Selling dear warrants against the stock, by Thorp (FF b083, p. 143) | The rule search covers selling calls hedged daily, at 1.0 before costs. On SPY, [an exploratory run here](explorations.md) of a covered call hedged that way had a t-statistic of 0.41 against holding the stock, before the hedge's trading cost |
 | Buying futures just before the close after a late rise and selling at the next open, by Laufer (ZUCK b074, loc. 2299) | The overnight family of the rule search, at 1.1 after costs, set aside because its years are already studied |
@@ -330,8 +393,9 @@ These appear in the books, but earlier work already tested or priced the same id
 
 | Reason | Ideas |
 | --- | --- |
-| Rests on one person's judgement | Brandt's chart patterns, Shapiro's reading of commentators, Camillo's reading of social media, Kean's short sales of empty news, and most macro trades |
-| The edge is not disclosed | Shapiro's gauge, and Medallion's other signals. The book names some, such as changes in analysts' forecasts, company filings and counts of news mentions, and gives no direction or holding time for them (ZUCK b108, loc. 3449) |
+| Rests on one person's judgement | Brandt's chart patterns, Shapiro's reading of commentators, Camillo's reading of social media, Kean's short sales of empty news, most macro trades, and taking a profit after news lifts a stock 40 percent in a week (MIS b124, loc. 3212) |
+| The edge is not disclosed | Shapiro's gauge, and Medallion's other signals. The book names some, such as changes in analysts' forecasts, company filings and counts of news mentions, and gives no direction or holding time for them (ZUCK b108, loc. 3449). Also the currency funds of Richard Olsen, whose best and worst returned 21.05 and 3.15 percent in 2003, mainly because one borrowed more than the other (MIS b134, loc. 3518) |
+| Too few separate periods to judge | Betting that three to eight good years are followed by bad ones (MIS b058, loc. 1529) |
 | Needs speed | Trading headlines and central bank words by Sall, Bargh and Dhaliwal, and index futures against their stocks |
 | Needs heavy borrowing | New against old Treasury bonds, swap spreads, and the European rate trades of Long-Term Capital Management. The firm's own bets were tied to one risk and fell together (WGF b112, loc. 3504) |
 | Needs access | Convertible bonds against stock, five-year options, puts that technology companies sold to fund staff share plans (WGF b080, loc. 2397), mortgage securities, and shorting penny-stock frauds, whose shares are [hard to borrow](https://www.nber.org/papers/w24083) |
@@ -346,3 +410,7 @@ These appear in the books, but earlier work already tested or priced the same id
 2. The gains on crash insurance quoted for Universa, 105 percent a year (FF b219, p. 328), probably count only the money spent on insurance. A whole portfolio would have earned far less.
 3. Shapiro's record was rescaled by Schwager to a set volatility (UMW b037, loc. 1272), so it is not what an investor received.
 4. *Advances in Financial Machine Learning* gives code in chapter 15 for the chance that a strategy fails. It passes a variance where a standard deviation belongs (AFML b148, loc. 5772), so copy the idea and not the code.
+5. *The Misbehavior of Markets* gives the fall of 19 October 1987 as 29.2 percent (MIS b106, loc. 2777). The Dow [fell 22.6 percent](https://www.federalreservehistory.org/essays/stock-market-crash-of-1987).
+6. The same book says 98 percent of a bell curve lies within three standard deviations, the usual unit of spread, of its middle (MIS b017, loc. 370). The figure is 99.7.
+7. Its example of value at risk, a bank's estimate of its likely worst loss, turns a volatility of 10 percent into a 5 percent chance of losing more than 12 (MIS b142, loc. 3772). The bell curve gives about 16. The example may leave out a step, and the book's point does not depend on it.
+8. It calls an average price change of 0.14 pfennig, the old German cent, twice the gap of 0.7 between the buying and selling price (MIS b117, loc. 3019). It is a fifth of it, so one of the figures is probably misprinted.
